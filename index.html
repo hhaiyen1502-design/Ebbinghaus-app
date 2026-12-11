@@ -1,947 +1,565 @@
-<!DOCTYPE html>
+ebbinghaus-study-reminder/
+│
+├── index.html                    # Trang chủ
+├── css/
+│   └── style.css                 # CSS chung
+├── js/
+│   ├── main.js                   # JS chính
+│   ├── lessons-data.js           # Dữ liệu bài học mẫu
+│   └── curriculum-data.js        # Kiến thức trọng tâm THCS
+│
+└── pages/
+    ├── dashboard.html            # Bảng điều khiển nhắc nhở
+    ├── subjects.html             # Chọn môn học
+    ├── curriculum.html           # Kiến thức trọng tâm
+    ├── lessons.html              # Bài học của tôi
+    └── lesson-detail.html        # Chi tiết bài học<!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ebbinghaus Study Tracker THCS - Huỳnh Hải Yến</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebbinghaus Study - Nhắc Nhở Học Tập</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Thanh điều hướng chung -->
-        <aside class="sidebar">
-            <div class="brand">
-                <h2>🧠 Ebbinghaus</h2>
-                <p>Hệ thống ôn tập ngắt quãng THCS</p>
-            </div>
 
-            <nav class="nav-menu">
-                <button class="nav-btn active" data-page="dashboard" onclick="navigateTo('dashboard')">
-                    📅 Trang 1: Cần ôn hôm nay
-                </button>
-                <button class="nav-btn" data-page="lessons" onclick="navigateTo('lessons')">
-                    📚 Trang 2: Bài học của tôi
-                </button>
-                <button class="nav-btn" data-page="samples" onclick="navigateTo('samples')">
-                    🔗 Trang 3: Kho bài học mẫu
-                </button>
-                <button class="nav-btn" data-page="guide" onclick="navigateTo('guide')">
-                    ℹ️ Trang 4: Phương pháp & Tác giả
-                </button>
-            </nav>
-
-            <div class="author-badge">
-                <small>Thiết kế & Phát triển bởi</small>
-                <strong>HUỲNH HẢI YẾN</strong>
-            </div>
-        </aside>
-
-        <!-- Khu vực hiển thị các trang -->
-        <main class="main-content">
-
-            <!-- ================= TRANG 1: CẦN ÔN HÔM NAY ================= -->
-            <section id="page-dashboard" class="page active">
-                <header class="page-header">
-                    <div class="header-row">
-                        <div>
-                            <h1>📅 Trang 1: Lịch ôn tập hôm nay</h1>
-                            <p id="current-date-display"></p>
-                        </div>
-                        <div class="quick-jump">
-                            <button class="btn-primary" onclick="navigateTo('lessons')">+ Thêm bài mới →</button>
-                            <button class="btn-link" onclick="navigateTo('samples')">Xem kho mẫu →</button>
-                        </div>
-                    </div>
-                </header>
-
-                <div class="stats-grid">
-                    <div class="stat-card urgent">
-                        <span class="stat-number" id="stat-due">0</span>
-                        <span class="stat-label">Bài cần ôn hôm nay</span>
-                    </div>
-                    <div class="stat-card total">
-                        <span class="stat-number" id="stat-total">0</span>
-                        <span class="stat-label">Tổng số bài đang theo dõi</span>
-                    </div>
-                    <div class="stat-card done">
-                        <span class="stat-number" id="stat-mastered">0</span>
-                        <span class="stat-label">Đã hoàn thành chu kỳ (30 ngày)</span>
-                    </div>
-                </div>
-
-                <h2>Danh sách ưu tiên ôn tập</h2>
-                <div id="due-lessons-list" class="card-list"></div>
-
-                <div class="page-footer-nav">
-                    <button class="btn-link" onclick="navigateTo('guide')">Tìm hiểu phương pháp Ebbinghaus →</button>
-                </div>
-            </section>
-
-            <!-- ================= TRANG 2: BÀI HỌC CỦA TÔI ================= -->
-            <section id="page-lessons" class="page">
-                <header class="page-header">
-                    <div class="header-row">
-                        <div>
-                            <h1>📚 Trang 2: Bài học của tôi</h1>
-                            <p>Lưu bài học cá nhân để hệ thống tự động lên lịch nhắc theo mốc 1 - 3 - 7 - 14 - 30 ngày.</p>
-                        </div>
-                        <div class="quick-jump">
-                            <button class="btn-link" onclick="navigateTo('dashboard')">← Về lịch hôm nay</button>
-                            <button class="btn-link" onclick="navigateTo('samples')">Kho bài học mẫu →</button>
-                        </div>
-                    </div>
-                </header>
-
-                <form id="add-lesson-form" class="lesson-form">
-                    <div class="form-group">
-                        <label>Tên bài học / Chủ đề *</label>
-                        <input type="text" id="lesson-title" placeholder="Ví dụ: Toán 9 - Phương trình bậc hai, Ngữ văn 7 - Truyện ngụ ngôn..." required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Khối lớp</label>
-                            <select id="lesson-grade">
-                                <option value="Lớp 6">Lớp 6</option>
-                                <option value="Lớp 7">Lớp 7</option>
-                                <option value="Lớp 8">Lớp 8</option>
-                                <option value="Lớp 9">Lớp 9</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Môn học / Phân loại</label>
-                            <select id="lesson-category">
-                                <option value="Ngữ văn">Ngữ văn</option>
-                                <option value="Toán">Toán</option>
-                                <option value="Ngoại ngữ">Ngoại ngữ</option>
-                                <option value="Khoa học tự nhiên">Khoa học tự nhiên</option>
-                                <option value="Lịch sử & Địa lí">Lịch sử & Địa lí</option>
-                                <option value="Giáo dục công dân">Giáo dục công dân</option>
-                                <option value="Tin học">Tin học</option>
-                                <option value="Công nghệ">Công nghệ</option>
-                                <option value="Kỹ năng / Khác">Kỹ năng / Khác</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Link tài liệu / Video (Tùy chọn)</label>
-                        <input type="url" id="lesson-link" placeholder="https://...">
-                    </div>
-                    <div class="form-group">
-                        <label>Trọng tâm kiến thức / Ghi chú tóm tắt</label>
-                        <textarea id="lesson-notes" rows="2" placeholder="Ghi lại ý chính hoặc công thức trọng tâm để xem nhanh khi ôn tập..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary">+ Lưu bài học & Tạo lịch nhắc</button>
-                </form>
-
-                <h2>Tất cả bài học đã lưu</h2>
-                <div id="all-lessons-list" class="card-list"></div>
-
-                <div class="page-footer-nav">
-                    <button class="btn-link" onclick="navigateTo('dashboard')">← Quay lại lịch ôn hôm nay</button>
-                    <button class="btn-primary" onclick="navigateTo('samples')">Chuyển sang Kho bài học mẫu →</button>
-                </div>
-            </section>
-
-            <!-- ================= TRANG 3: KHO BÀI HỌC MẪU ================= -->
-            <section id="page-samples" class="page">
-                <header class="page-header">
-                    <div class="header-row">
-                        <div>
-                            <h1>🔗 Trang 3: Kho bài học mẫu THCS (Lớp 6 – Lớp 9)</h1>
-                            <p>Chọn khối lớp và bấm "Lưu vào lịch của tôi" để đưa bài học vào danh sách ôn tập.</p>
-                        </div>
-                        <div class="quick-jump">
-                            <button class="btn-link" onclick="navigateTo('lessons')">Bài học của tôi →</button>
-                            <button class="btn-link" onclick="navigateTo('dashboard')">Lịch hôm nay →</button>
-                        </div>
-                    </div>
-                </header>
-
-                <div class="filter-bar">
-                    <button class="btn-filter active" data-grade="ALL" onclick="filterSamples('ALL')">Tất cả</button>
-                    <button class="btn-filter" data-grade="Lớp 6" onclick="filterSamples('Lớp 6')">Lớp 6</button>
-                    <button class="btn-filter" data-grade="Lớp 7" onclick="filterSamples('Lớp 7')">Lớp 7</button>
-                    <button class="btn-filter" data-grade="Lớp 8" onclick="filterSamples('Lớp 8')">Lớp 8</button>
-                    <button class="btn-filter" data-grade="Lớp 9" onclick="filterSamples('Lớp 9')">Lớp 9</button>
-                </div>
-
-                <div id="sample-lessons-list" class="card-list"></div>
-
-                <div class="page-footer-nav">
-                    <button class="btn-link" onclick="navigateTo('lessons')">← Xem danh sách bài học của tôi</button>
-                    <button class="btn-primary" onclick="navigateTo('guide')">Xem trang Phương pháp & Tác giả →</button>
-                </div>
-            </section>
-
-            <!-- ================= TRANG 4: PHƯƠNG PHÁP & TÁC GIẢ ================= -->
-            <section id="page-guide" class="page">
-                <header class="page-header">
-                    <div class="header-row">
-                        <div>
-                            <h1>ℹ️ Trang 4: Phương pháp Ebbinghaus & Tác giả</h1>
-                            <p>Nguyên lý ghi nhớ ngắt quãng và thông tin phát triển phần mềm.</p>
-                        </div>
-                        <div class="quick-jump">
-                            <button class="btn-primary" onclick="navigateTo('dashboard')">← Về lịch ôn hôm nay</button>
-                        </div>
-                    </div>
-                </header>
-
-                <div class="info-box">
-                    <h3>Cơ chế hoạt động của phần mềm</h3>
-                    <p>Theo nghiên cứu của nhà tâm lý học Hermann Ebbinghaus, não bộ sẽ quên tới 70% kiến thức sau 24 giờ nếu không được ôn lại. Phần mềm tự động lên lịch nhắc bạn ôn tập tại 5 thời điểm vàng:</p>
-                    <ul>
-                        <li><strong>Mốc 1 (Sau 1 ngày):</strong> Khôi phục trí nhớ ngắn hạn.</li>
-                        <li><strong>Mốc 2 (Sau 3 ngày):</strong> Củng cố liên kết thần kinh.</li>
-                        <li><strong>Mốc 3 (Sau 7 ngày):</strong> Chuyển hóa sang trí nhớ trung hạn.</li>
-                        <li><strong>Mốc 4 (Sau 14 ngày):</strong> Chống lại sự suy giảm tự nhiên.</li>
-                        <li><strong>Mốc 5 (Sau 30 ngày):</strong> Khắc sâu vào trí nhớ dài hạn.</li>
-                    </ul>
-                    <hr>
-                    <h3>Thông tin bản quyền</h3>
-                    <p>Phần mềm được thiết kế và phát triển bởi tác giả: <strong>HUỲNH HẢI YẾN</strong>.</p>
-                    <p>Dữ liệu học tập được lưu trữ cục bộ an toàn ngay trên trình duyệt của người dùng.</p>
-                </div>
-
-                <div class="page-footer-nav">
-                    <button class="btn-link" onclick="navigateTo('samples')">← Quay lại Kho bài học mẫu</button>
-                    <button class="btn-primary" onclick="navigateTo('lessons')">Bắt đầu thêm bài học →</button>
-                </div>
-            </section>
-
-        </main>
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🧠</div>
+        <div>
+          <h1>Ebbinghaus Study</h1>
+          <p class="brand-sub">Nhắc nhở học tập thông minh</p>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="active">🏠 Trang chủ</a>
+        <a href="pages/dashboard.html">⏰ Nhắc nhở</a>
+        <a href="pages/subjects.html">📖 Môn học</a>
+        <a href="pages/curriculum.html">🎯 Trọng tâm</a>
+        <a href="pages/lessons.html">📝 Bài của tôi</a>
+      </nav>
     </div>
+  </header>
 
-    <script src="app.js"></script>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Học ít hơn, nhớ lâu hơn</h2>
+      <p>Ứng dụng áp dụng <strong>đường cong quên lãng Ebbinghaus</strong> giúp bạn ôn tập đúng thời điểm vàng: <em>1 ngày – 3 ngày – 7 ngày – 15 ngày – 30 ngày</em>.</p>
+      <div class="hero-actions">
+        <a href="pages/dashboard.html" class="btn btn-primary">⏰ Xem nhắc nhở hôm nay</a>
+        <a href="pages/subjects.html" class="btn btn-outline">📖 Khám phá môn học</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="curve-card">
+        <div class="curve-title">📉 Đường cong quên lãng</div>
+        <svg viewBox="0 0 300 150" class="curve-svg">
+          <path d="M10,20 C60,40 90,110 290,130" stroke="#6366f1" stroke-width="3" fill="none"/>
+          <path d="M10,20 C60,30 90,70 290,80" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+        </svg>
+        <div class="curve-legend">
+          <span><i class="dot dot-red"></i> Không ôn</span>
+          <span><i class="dot dot-green"></i> Có ôn Ebbinghaus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÍNH NĂNG -->
+  <section class="features">
+    <h2 class="section-title">✨ Tính năng nổi bật</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Nhắc nhở tự động</h3>
+        <p>Tự động nhắc ôn bài theo chu kỳ 1-3-7-15-30 ngày.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>4 khối THCS</h3>
+        <p>Đầy đủ kiến thức trọng tâm lớp 6, 7, 8, 9.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3>Lưu bài của bạn</h3>
+        <p>Ghi chú, lưu bài học cá nhân trên trình duyệt.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Link bài học mẫu</h3>
+        <p>Kho bài giảng mẫu phong phú cho mọi môn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ứng dụng Nhắc Nhở Học Tập Ebbinghaus</p>
+    <p class="footer-sub">Made with ❤️ for THCS students</p>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
-</html>:root {
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
-    --text-dark: #1e293b;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --urgent: #ef4444;
-    --success: #10b981;
-}
+</html>/* ============ RESET ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 30px rgba(99,102,241,0.15);
+  --radius: 16px;
 }
 
 body {
-    background-color: var(--bg-main);
-    color: var(--text-dark);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
 }
 
-.app-container {
-    display: flex;
-    min-height: 100vh;
+/* ============ HEADER ============ */
+.main-header {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 14px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+.brand h1 { font-size: 1.25rem; font-weight: 800; }
+.brand-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+.main-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.main-nav a {
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.9rem; font-weight: 500;
+  transition: all 0.2s;
+}
+.main-nav a:hover, .main-nav a.active {
+  background: #eef2ff;
+  color: var(--primary);
 }
 
-/* Sidebar */
-.sidebar {
-    width: 270px;
-    background: var(--bg-card);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    padding: 24px 16px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
+/* ============ HERO ============ */
+.hero {
+  max-width: 1200px; margin: 0 auto;
+  padding: 60px 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
 }
-
-.brand h2 {
-    color: var(--primary);
-    font-size: 1.5rem;
+.hero-content h2 {
+  font-size: 2.6rem; font-weight: 800;
+  line-height: 1.2; margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
+.hero-content p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 24px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-.brand p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-bottom: 24px;
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
 }
-
-.nav-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-}
-
-.nav-btn {
-    text-align: left;
-    padding: 12px 14px;
-    border: none;
-    background: transparent;
-    border-radius: 8px;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--text-dark);
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.nav-btn:hover {
-    background: #f1f5f9;
-}
-
-.nav-btn.active {
-    background: #eef2ff;
-    color: var(--primary);
-    font-weight: 600;
-}
-
-.author-badge {
-    padding: 14px;
-    background: #f1f5f9;
-    border-radius: 8px;
-    text-align: center;
-    border: 1px dashed #cbd5e1;
-}
-
-.author-badge small {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-}
-
-.author-badge strong {
-    color: var(--primary);
-    font-size: 0.95rem;
-    letter-spacing: 0.5px;
-}
-
-/* Main Content */
-.main-content {
-    flex: 1;
-    padding: 32px 40px;
-    max-width: 1120px;
-}
-
-.page {
-    display: none;
-    animation: fadeIn 0.2s ease-in-out;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.page-header {
-    margin-bottom: 24px;
-}
-
-.header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.quick-jump {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.page-header h1 {
-    font-size: 1.65rem;
-    margin-bottom: 4px;
-}
-
-.page-header p {
-    color: var(--text-muted);
-}
-
-.page-footer-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-}
-
-/* Filter Bar */
-.filter-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-.btn-filter {
-    background: var(--bg-card);
-    color: var(--text-dark);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-filter:hover {
-    background: #f1f5f9;
-}
-
-.btn-filter.active {
-    background: var(--primary);
-    color: #ffffff;
-    border-color: var(--primary);
-}
-
-/* Stats */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-bottom: 32px;
-}
-
-.stat-card {
-    background: var(--bg-card);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-.stat-number {
-    display: block;
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-}
-
-.stat-card.urgent .stat-number { color: var(--urgent); }
-.stat-card.total .stat-number { color: var(--primary); }
-.stat-card.done .stat-number { color: var(--success); }
-
-/* Form */
-.lesson-form {
-    background: var(--bg-card);
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    margin-bottom: 32px;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.form-group {
-    margin-bottom: 16px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.form-group input, .form-group select, .form-group textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.95rem;
-}
-
 .btn-primary {
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.92rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.4);
 }
-
-.btn-primary:hover {
-    background: var(--primary-hover);
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.5); }
+.btn-outline {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
 }
+.btn-outline:hover { background: var(--primary); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-success { background: var(--secondary); color: white; }
 
-/* Cards */
-.card-list {
-    display: grid;
-    gap: 16px;
-    margin-top: 16px;
+/* Curve card */
+.curve-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
 }
+.curve-title { font-weight: 700; margin-bottom: 12px; }
+.curve-svg { width: 100%; height: auto; }
+.curve-legend { display: flex; gap: 16px; font-size: 0.85rem; margin-top: 10px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.dot-red { background: var(--primary); }
+.dot-green { background: var(--secondary); }
 
-.lesson-card {
-    background: var(--bg-card);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
+/* ============ FEATURES ============ */
+.features { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+.section-title { font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 40px; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
 }
-
-.lesson-info h3 {
-    margin-bottom: 6px;
-    font-size: 1.1rem;
+.feature-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  border: 1px solid transparent;
 }
+.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+.feature-icon { font-size: 2rem; margin-bottom: 12px; }
+.feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.feature-card p { color: var(--text-muted); font-size: 0.9rem; }
 
+/* ============ FOOTER ============ */
+.main-footer {
+  background: #0f172a; color: #cbd5e1;
+  text-align: center; padding: 28px 24px;
+  font-size: 0.9rem;
+}
+.main-footer strong { color: #a5b4fc; }
+.footer-sub { font-size: 0.8rem; color: #64748b; margin-top: 6px; }
+
+/* ============ PAGE LAYOUT ============ */
+.page-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+.page-header { margin-bottom: 30px; }
+.page-header h2 { font-size: 1.8rem; font-weight: 800; }
+.page-header p { color: var(--text-muted); margin-top: 6px; }
+.breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+.breadcrumb a { color: var(--primary); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* ============ CARD GRID (subjects, grades) ============ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.clickable-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.clickable-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+}
+.clickable-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.clickable-card .subtitle { font-size: 0.85rem; color: var(--text-muted); }
+.clickable-card .card-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+
+/* Grade tabs */
+.grade-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px;
+  background: white; padding: 8px; border-radius: 14px;
+  box-shadow: var(--shadow); width: fit-content;
+}
+.grade-tab {
+  padding: 10px 22px; border-radius: 10px;
+  border: none; background: transparent;
+  cursor: pointer; font-weight: 600;
+  color: var(--text-muted); transition: all 0.2s;
+  font-family: inherit; font-size: 0.95rem;
+}
+.grade-tab.active { background: var(--primary); color: white; }
+.grade-tab:hover:not(.active) { background: #eef2ff; color: var(--primary); }
+
+/* ============ LESSON / REMINDER CARDS ============ */
+.reminder-list { display: flex; flex-direction: column; gap: 14px; }
+.reminder-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+  border-left: 5px solid var(--primary);
+}
+.reminder-card.overdue { border-left-color: var(--danger); }
+.reminder-card.done { border-left-color: var(--secondary); opacity: 0.7; }
+.reminder-info h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.reminder-info .meta { font-size: 0.82rem; color: var(--text-muted); }
 .badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    background: #eef2ff;
-    color: var(--primary);
-    margin-right: 8px;
-    margin-bottom: 6px;
+  display: inline-block;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700;
 }
+.badge-danger { background: #fee2e2; color: var(--danger); }
+.badge-warning { background: #fef3c7; color: #b45309; }
+.badge-success { background: #d1fae5; color: #047857; }
+.badge-info { background: #e0e7ff; color: var(--primary-dark); }
 
-.badge.stage {
-    background: #fef3c7;
-    color: #b45309;
+/* ============ FORM ============ */
+.form-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  max-width: 640px;
 }
-
-.lesson-notes {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-top: 6px;
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-weight: 600;
+  font-size: 0.9rem; margin-bottom: 8px;
 }
-
-.lesson-actions {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-    flex-wrap: wrap;
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit; font-size: 0.95rem;
+  transition: border 0.2s;
+  background: white;
 }
-
-.btn-review {
-    background: var(--success);
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none; border-color: var(--primary);
 }
+.form-group textarea { min-height: 90px; resize: vertical; }
 
-.btn-link {
-    background: #f1f5f9;
-    color: var(--text-dark);
-    border: 1px solid var(--border);
-    text-decoration: none;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
+/* ============ EMPTY STATE ============ */
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
+.empty-state .icon { font-size: 3rem; margin-bottom: 16px; }
+.empty-state h3 { margin-bottom: 8px; }
+.empty-state p { color: var(--text-muted); margin-bottom: 20px; }
 
-.btn-link:hover {
-    background: #e2e8f0;
+/* ============ TOPIC LIST (curriculum) ============ */
+.topic-list { display: flex; flex-direction: column; gap: 12px; }
+.topic-item {
+  background: var(--card-bg); border-radius: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  align-items: start; gap: 14px;
+  transition: all 0.2s;
 }
+.topic-item:hover { border-color: var(--primary); transform: translateX(4px); }
+.topic-item h4 { font-size: 1rem; margin-bottom: 4px; }
+.topic-item p { font-size: 0.85rem; color: var(--text-muted); }
 
-.btn-delete {
-    background: #fee2e2;
-    color: var(--urgent);
-    border: none;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.info-box {
-    background: var(--bg-card);
-    padding: 28px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    line-height: 1.7;
-}
-
-.info-box ul {
-    margin: 16px 0 20px 24px;
-}
-
-.info-box hr {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 20px 0;
-}
-
+/* ============ RESPONSIVE ============ */
 @media (max-width: 768px) {
-    .app-container { flex-direction: column; }
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-    }
-    .main-content { padding: 20px; }
-    .form-row { grid-template-columns: 1fr; }
-    .lesson-card { flex-direction: column; align-items: flex-start; }
-}// Tác giả: HUỲNH HẢI YẾN
-const EBBINGHAUS_INTERVALS = [1, 3, 7, 14, 30];
-const VALID_PAGES = ['dashboard', 'lessons', 'samples', 'guide'];
+  .hero { grid-template-columns: 1fr; padding: 40px 20px; text-align: center; }
+  .hero-content h2 { font-size: 1.9rem; }
+  .hero-actions { justify-content: center; }
+  .header-inner { justify-content: center; }
+  .main-nav { justify-content: center; }
+  .main-nav a { font-size: 0.8rem; padding: 6px 10px; }
+}// ============================================
+// BÀI HỌC MẪU — Link tham khảo cho tất cả môn THCS
+// Tác giả: HUỲNH HẢI YẾN
+// ============================================
 
-// Kho bài học mẫu THCS theo 4 khối lớp (Lớp 6 - Lớp 9)
-const SAMPLE_LESSONS = [
-    // --- LỚP 6 ---
-    {
-        grade: "Lớp 6",
-        title: "Ngữ văn 6: Truyện cổ tích, truyền thuyết & thơ lục bát",
-        category: "Ngữ văn",
-        link: "https://vietjack.com/ngu-van-6-kn/",
-        notes: "Trọng tâm: Nhận diện cốt truyện, nhân vật, từ đơn/từ phức, biện pháp tu từ và kỹ năng kể chuyện."
-    },
-    {
-        grade: "Lớp 6",
-        title: "Toán 6: Số nguyên, phân số & hình học trực quan",
-        category: "Toán",
-        link: "https://vietjack.com/toan-6-kn/",
-        notes: "Trọng tâm: Quy tắc tính số nguyên/phân số, tính đối xứng của hình và xác suất – thống kê bước đầu."
-    },
-    {
-        grade: "Lớp 6",
-        title: "Khoa học tự nhiên 6: Chất, hỗn hợp, tế bào & đa dạng sinh học",
-        category: "Khoa học tự nhiên",
-        link: "https://vietjack.com/khoa-hoc-tu-nhien-6-kn/",
-        notes: "Trọng tâm: Đo đạc, các thể của chất, tách chất, cấu tạo tế bào và phân loại thế giới sống."
-    },
-    {
-        grade: "Lớp 6",
-        title: "Lịch sử và Địa lí 6: Cổ đại, dựng nước & Trái Đất - bản đồ",
-        category: "Lịch sử & Địa lí",
-        link: "https://vietjack.com/lich-su-va-dia-li-6-kn/",
-        notes: "Trọng tâm: Văn minh cổ đại, thời kỳ dựng nước đến thế kỷ X; kinh vĩ tuyến, khí hậu và dân cư Trái Đất."
-    },
+const SAMPLE_LESSONS = {
+  toan: {
+    name: "Toán",
+    icon: "🔢",
+    color: "#6366f1",
+    lessons: [
+      { title: "Toán 6 - Tập hợp và phần tử", url: "https://olm.vn/chu-de/tap-hop-va-phan-tu", grade: 6 },
+      { title: "Toán 7 - Số hữu tỉ", url: "https://olm.vn/chu-de/so-huu-ti", grade: 7 },
+      { title: "Toán 8 - Hằng đẳng thức đáng nhớ", url: "https://olm.vn/chu-de/hang-dang-thuc", grade: 8 },
+      { title: "Toán 9 - Căn bậc hai", url: "https://olm.vn/chu-de/can-bac-hai", grade: 9 }
+    ]
+  },
+  nguvan: {
+    name: "Ngữ Văn",
+    icon: "📖",
+    color: "#ec4899",
+    lessons: [
+      { title: "Văn 6 - Truyện cổ tích", url: "https://olm.vn/chu-de/truyen-co-tich", grade: 6 },
+      { title: "Văn 7 - Tục ngữ", url: "https://olm.vn/chu-de/tuc-ngu", grade: 7 },
+      { title: "Văn 8 - Truyện ngắn hiện đại", url: "https://olm.vn/chu-de/truyen-ngan", grade: 8 },
+      { title: "Văn 9 - Nghị luận xã hội", url: "https://olm.vn/chu-de/nghi-luan", grade: 9 }
+    ]
+  },
+  tienganh: {
+    name: "Tiếng Anh",
+    icon: "🌍",
+    color: "#f59e0b",
+    lessons: [
+      { title: "Anh 6 - Present Simple", url: "https://olm.vn/chu-de/present-simple", grade: 6 },
+      { title: "Anh 7 - Past Simple", url: "https://olm.vn/chu-de/past-simple", grade: 7 },
+      { title: "Anh 8 - Passive Voice", url: "https://olm.vn/chu-de/passive-voice", grade: 8 },
+      { title: "Anh 9 - Relative Clause", url: "https://olm.vn/chu-de/relative-clause", grade: 9 }
+    ]
+  },
+  vatly: {
+    name: "Vật Lý",
+    icon: "⚛️",
+    color: "#06b6d4",
+    lessons: [
+      { title: "Lý 6 - Đo độ dài", url: "https://olm.vn/chu-de/do-do-dai", grade: 6 },
+      { title: "Lý 7 - Ánh sáng", url: "https://olm.vn/chu-de/anh-sang", grade: 7 },
+      { title: "Lý 8 - Áp suất", url: "https://olm.vn/chu-de/ap-suat", grade: 8 },
+      { title: "Lý 9 - Điện học", url: "https://olm.vn/chu-de/dien-hoc", grade: 9 }
+    ]
+  },
+  hoahoc: {
+    name: "Hóa Học",
+    icon: "🧪",
+    color: "#10b981",
+    lessons: [
+      { title: "Hóa 8 - Nguyên tử", url: "https://olm.vn/chu-de/nguyen-tu", grade: 8 },
+      { title: "Hóa 9 - Axit - Bazơ", url: "https://olm.vn/chu-de/axit-bazo", grade: 9 }
+    ]
+  },
+  sinhhoc: {
+    name: "Sinh Học",
+    icon: "🌱",
+    color: "#84cc16",
+    lessons: [
+      { title: "Sinh 6 - Thực vật", url: "https://olm.vn/chu-de/thuc-vat", grade: 6 },
+      { title: "Sinh 7 - Động vật", url: "https://olm.vn/chu-de/dong-vat", grade: 7 },
+      { title: "Sinh 8 - Cơ thể người", url: "https://olm.vn/chu-de/co-the-nguoi", grade: 8 },
+      { title: "Sinh 9 - Di truyền", url: "https://olm.vn/chu-de/di-truyen", grade: 9 }
+    ]
+  },
+  lichsu: {
+    name: "Lịch Sử",
+    icon: "🏛️",
+    color: "#a855f7",
+    lessons: [
+      { title: "Sử 6 - Thời nguyên thủy", url: "https://olm.vn/chu-de/nguyen-thuy", grade: 6 },
+      { title: "Sử 7 - Phong kiến VN", url: "https://olm.vn/chu-de/phong-kien", grade: 7 },
+      { title: "Sử 8 - Cận đại", url: "https://olm.vn/chu-de/can-dai", grade: 8 },
+      { title: "Sử 9 - Hiện đại", url: "https://olm.vn/chu-de/hien-dai", grade: 9 }
+    ]
+  },
+  dialy: {
+    name: "Địa Lý",
+    icon: "🗺️",
+    color: "#14b8a6",
+    lessons: [
+      { title: "Địa 6 - Trái Đất", url: "https://olm.vn/chu-de/trai-dat", grade: 6 },
+      { title: "Địa 7 - Châu lục", url: "https://olm.vn/chu-de/chau-luc", grade: 7 },
+      { title: "Địa 8 - Việt Nam", url: "https://olm.vn/chu-de/viet-nam", grade: 8 },
+      { title: "Địa 9 - Kinh tế", url: "https://olm.vn/chu-de/kinh-te", grade: 9 }
+    ]
+  },
+  tinhoc: {
+    name: "Tin Học",
+    icon: "💻",
+    color: "#3b82f6",
+    lessons: [
+      { title: "Tin 6 - Máy tính cơ bản", url: "https://olm.vn/chu-de/may-tinh", grade: 6 },
+      { title: "Tin 7 - Bảng tính Excel", url: "https://olm.vn/chu-de/excel", grade: 7 },
+      { title: "Tin 8 - Lập trình Scratch", url: "https://olm.vn/chu-de/scratch", grade: 8 },
+      { title: "Tin 9 - Python cơ bản", url: "https://olm.vn/chu-de/python", grade: 9 }
+    ]
+  },
+  gdcd: {
+    name: "GDCD",
+    icon: "⚖️",
+    color: "#f43f5e",
+    lessons: [
+      { title: "GDCD 6 - Quyền trẻ em", url: "https://olm.vn/chu-de/quyen-tre-em", grade: 6 },
+      { title: "GDCD 7 - Đạo đức", url: "https://olm.vn/chu-de/dao-duc", grade: 7 },
+      { title: "GDCD 8 - Pháp luật", url: "https://olm.vn/chu-de/phap-luat", grade: 8 },
+      { title: "GDCD 9 - Công dân", url: "https://olm.vn/chu-de/cong-dan", grade: 9 }
+    ]
+  }
+};// ============================================
+// KIẾN THỨC TRỌNG TÂM THCS — Lớp 6, 7, 8, 9
+// Tác giả: HUỲNH HẢI YẾN
+// ============================================
 
-    // --- LỚP 7 ---
-    {
-        grade: "Lớp 7",
-        title: "Ngữ văn 7: Truyện ngụ ngôn, khoa học viễn tưởng & văn biểu cảm",
-        category: "Ngữ văn",
-        link: "https://vietjack.com/ngu-van-7-kn/",
-        notes: "Trọng tâm: Mở rộng thành phần câu, trạng ngữ, liên kết đoạn và viết bài biểu cảm/nghị luận cơ bản."
-    },
-    {
-        grade: "Lớp 7",
-        title: "Toán 7: Số hữu tỉ, số thực, tam giác bằng nhau & quan hệ trong tam giác",
-        category: "Toán",
-        link: "https://vietjack.com/toan-7-kn/",
-        notes: "Trọng tâm: Biểu thức đại số cơ bản, góc và đường thẳng song song, các trường hợp bằng nhau của tam giác."
-    },
-    {
-        grade: "Lớp 7",
-        title: "Khoa học tự nhiên 7: Tốc độ, âm thanh, ánh sáng, nguyên tử & trao đổi chất",
-        category: "Khoa học tự nhiên",
-        link: "https://vietjack.com/khoa-hoc-tu-nhien-7-kn/",
-        notes: "Trọng tâm: Nguyên tử – phân tử – liên kết hóa học, âm/ánh sáng/từ và trao đổi chất ở sinh vật."
-    },
-    {
-        grade: "Lớp 7",
-        title: "Lịch sử và Địa lí 7: Trung đại, các triều đại Việt Nam & các châu lục",
-        category: "Lịch sử & Địa lí",
-        link: "https://vietjack.com/lich-su-va-dia-li-7-kn/",
-        notes: "Trọng tâm: Việt Nam thế kỷ X – đầu XVI, phong kiến châu Âu/phương Đông và đặc điểm tự nhiên – dân cư các châu lục."
-    },
-
-    // --- LỚP 8 ---
-    {
-        grade: "Lớp 8",
-        title: "Ngữ văn 8: Truyện lịch sử, hài kịch, câu ghép & nghị luận xã hội",
-        category: "Ngữ văn",
-        link: "https://vietjack.com/ngu-van-8-kn/",
-        notes: "Trọng tâm: Trợ từ, thán từ, câu ghép, phân tích tác phẩm truyện/thơ và viết nghị luận xã hội."
-    },
-    {
-        grade: "Lớp 8",
-        title: "Toán 8: Hằng đẳng thức, phân thức, định lí Thales & tam giác đồng dạng",
-        category: "Toán",
-        link: "https://vietjack.com/toan-8-kn/",
-        notes: "Trọng tâm: Đa thức, phương trình bậc nhất một ẩn, hàm số bậc nhất, tứ giác, tam giác đồng dạng và hình chóp đều."
-    },
-    {
-        grade: "Lớp 8",
-        title: "Khoa học tự nhiên 8: Áp suất, phản ứng hóa học, mol, acid – base & sinh lý người",
-        category: "Khoa học tự nhiên",
-        link: "https://vietjack.com/khoa-hoc-tu-nhien-8-kn/",
-        notes: "Trọng tâm: Khối lượng riêng/áp suất/Archimedes, định luật bảo toàn khối lượng, muối – acid – base và các hệ cơ quan người."
-    },
-    {
-        grade: "Lớp 8",
-        title: "Lịch sử và Địa lí 8: Cách mạng tư sản, chống Pháp & địa lí tự nhiên Việt Nam",
-        category: "Lịch sử & Địa lí",
-        link: "https://vietjack.com/lich-su-va-dia-li-8-kn/",
-        notes: "Trọng tâm: Việt Nam thế kỷ XVI – cuối XIX; địa hình, khí hậu, thủy văn, khoáng sản và tài nguyên Việt Nam."
-    },
-
-    // --- LỚP 9 ---
-    {
-        grade: "Lớp 9",
-        title: "Ngữ văn 9: Thơ/truyện hiện đại, nghĩa hàm ý & nghị luận văn học – xã hội",
-        category: "Ngữ văn",
-        link: "https://vietjack.com/ngu-van-9-kn/",
-        notes: "Trọng tâm: Nghĩa tường minh – hàm ý, phép tu từ nâng cao, rèn kỹ năng nghị luận văn học và xã hội chuyển cấp."
-    },
-    {
-        grade: "Lớp 9",
-        title: "Toán 9: Phương trình bậc hai, hàm số y = ax², lượng giác & đường tròn",
-        category: "Toán",
-        link: "https://vietjack.com/toan-9-kn/",
-        notes: "Trọng tâm: Hệ phương trình, bất phương trình bậc nhất hai ẩn, tứ giác nội tiếp, hình trụ – nón – cầu."
-    },
-    {
-        grade: "Lớp 9",
-        title: "Khoa học tự nhiên 9: Điện xoay chiều, thấu kính, hợp chất hữu cơ & di truyền",
-        category: "Khoa học tự nhiên",
-        link: "https://vietjack.com/khoa-hoc-tu-nhien-9-kn/",
-        notes: "Trọng tâm: Năng lượng cơ học, khúc xạ/thấu kính, kim loại – hữu cơ cơ bản, quy luật Mendel, ADN và tiến hóa."
-    },
-    {
-        grade: "Lớp 9",
-        title: "Lịch sử và Địa lí 9: Lịch sử hiện đại & địa lí kinh tế - các vùng Việt Nam",
-        category: "Lịch sử & Địa lí",
-        link: "https://vietjack.com/lich-su-va-dia-li-9-kn/",
-        notes: "Trọng tâm: Lịch sử thế giới và Việt Nam từ đầu thế kỷ XX đến nay; dân cư, các ngành kinh tế, vùng kinh tế và biển đảo."
-    }
-];
-
-let userLessons = JSON.parse(localStorage.getItem('ebbinghaus_lessons_yhh')) || [];
-let currentSampleGrade = 'ALL';
-
-// Hàm chuyển trang chính (dùng cho mọi nút bấm chuyển trang)
-function navigateTo(pageId, updateHash = true) {
-    if (!VALID_PAGES.includes(pageId)) {
-        pageId = 'dashboard';
-    }
-
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === pageId);
-    });
-
-    const targetPage = document.getElementById(`page-${pageId}`);
-    if (targetPage) {
-        targetPage.classList.add('active');
-    }
-
-    if (updateHash) {
-        window.location.hash = `#/${pageId}`;
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    renderAll();
-}
-
-// Đọc trang từ hash URL (hỗ trợ nút Back/Forward của trình duyệt)
-function syncPageFromHash() {
-    const hash = window.location.hash.replace(/^#\/?/, '');
-    if (VALID_PAGES.includes(hash)) {
-        navigateTo(hash, false);
-    } else {
-        navigateTo('dashboard', false);
-    }
-}
-
-window.addEventListener('hashchange', syncPageFromHash);
-
-function calculateNextReviewDate(daysToAdd) {
-    const date = new Date();
-    date.setHours(0, 0, 0, 0);
-    date.setDate(date.getDate() + daysToAdd);
-    return date.toISOString().split('T')[0];
-}
-
-function getTodayString() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return today.toISOString().split('T')[0];
-}
-
-function saveLessons() {
-    localStorage.setItem('ebbinghaus_lessons_yhh', JSON.stringify(userLessons));
-    renderAll();
-}
-
-document.getElementById('add-lesson-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const title = document.getElementById('lesson-title').value.trim();
-    const grade = document.getElementById('lesson-grade').value;
-    const category = document.getElementById('lesson-category').value;
-    const link = document.getElementById('lesson-link').value.trim();
-    const notes = document.getElementById('lesson-notes').value.trim();
-
-    addNewLesson(title, grade, category, link, notes);
-    this.reset();
-    alert('Đã lưu bài học! Hệ thống sẽ nhắc bạn ôn tập lần 1 vào ngày mai.');
-});
-
-function addNewLesson(title, grade, category, link, notes) {
-    const newLesson = {
-        id: Date.now(),
-        title,
-        grade: grade || "Lớp 6",
-        category,
-        link,
-        notes,
-        stage: 0,
-        nextReview: calculateNextReviewDate(EBBINGHAUS_INTERVALS[0]),
-        completed: false
-    };
-    userLessons.unshift(newLesson);
-    saveLessons();
-}
-
-function completeReview(id) {
-    const lesson = userLessons.find(item => item.id === id);
-    if (!lesson) return;
-
-    if (lesson.stage < EBBINGHAUS_INTERVALS.length - 1) {
-        lesson.stage += 1;
-        const nextInterval = EBBINGHAUS_INTERVALS[lesson.stage];
-        lesson.nextReview = calculateNextReviewDate(nextInterval);
-    } else {
-        lesson.completed = true;
-        lesson.nextReview = "Đã hoàn thành chu kỳ 30 ngày";
-    }
-    saveLessons();
-}
-
-function deleteLesson(id) {
-    if (confirm('Bạn có chắc muốn xóa bài học này khỏi lịch nhắc?')) {
-        userLessons = userLessons.filter(item => item.id !== id);
-        saveLessons();
-    }
-}
-
-function filterSamples(grade) {
-    currentSampleGrade = grade;
-    document.querySelectorAll('.btn-filter').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.grade === grade);
-    });
-    renderSamples();
-}
-
-function renderSamples() {
-    const sampleContainer = document.getElementById('sample-lessons-list');
-    if (!sampleContainer) return;
-
-    const filtered = currentSampleGrade === 'ALL'
-        ? SAMPLE_LESSONS
-        : SAMPLE_LESSONS.filter(item => item.grade === currentSampleGrade);
-
-    sampleContainer.innerHTML = filtered.map((sample) => {
-        const originalIndex = SAMPLE_LESSONS.indexOf(sample);
-        return `
-            <div class="lesson-card">
-                <div class="lesson-info">
-                    <span class="badge">${sample.grade}</span>
-                    <span class="badge stage">${sample.category}</span>
-                    <h3>${sample.title}</h3>
-                    <p class="lesson-notes">${sample.notes}</p>
-                </div>
-                <div class="lesson-actions">
-                    <a href="${sample.link}" target="_blank" class="btn-link">Mở tài liệu ↗</a>
-                    <button class="btn-primary" onclick="importSample(${originalIndex})">+ Lưu vào lịch của tôi</button>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-function renderAll() {
-    const today = getTodayString();
-    document.getElementById('current-date-display').textContent = `Hôm nay là: ${new Date().toLocaleDateString('vi-VN')}`;
-
-    const dueLessons = userLessons.filter(l => !l.completed && l.nextReview <= today);
-    const masteredCount = userLessons.filter(l => l.completed).length;
-
-    document.getElementById('stat-due').textContent = dueLessons.length;
-    document.getElementById('stat-total').textContent = userLessons.length;
-    document.getElementById('stat-mastered').textContent = masteredCount;
-
-    const dueContainer = document.getElementById('due-lessons-list');
-    if (dueLessons.length === 0) {
-        dueContainer.innerHTML = `
-            <div class="info-box">
-                <p>🎉 Tuyệt vời! Bạn đã hoàn thành hết các bài cần ôn tập trong hôm nay.</p>
-                <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn-primary" onclick="navigateTo('lessons')">Thêm bài học mới</button>
-                    <button class="btn-link" onclick="navigateTo('samples')">Chọn từ Kho bài học mẫu</button>
-                </div>
-            </div>
-        `;
-    } else {
-        dueContainer.innerHTML = dueLessons.map(lesson => createLessonCardHTML(lesson, true)).join('');
-    }
-
-    const allContainer = document.getElementById('all-lessons-list');
-    if (userLessons.length === 0) {
-        allContainer.innerHTML = `
-            <div class="info-box">
-                <p>Chưa có bài học nào. Hãy điền biểu mẫu ở trên hoặc <button class="btn-link" onclick="navigateTo('samples')">chuyển sang Kho bài học mẫu</button> để thêm nhanh.</p>
-            </div>
-        `;
-    } else {
-        allContainer.innerHTML = userLessons.map(lesson => createLessonCardHTML(lesson, false)).join('');
-    }
-
-    renderSamples();
-}
-
-function importSample(index) {
-    const s = SAMPLE_LESSONS[index];
-    addNewLesson(s.title, s.grade, s.category, s.link, s.notes);
-    alert(`Đã thêm "${s.title}" vào danh sách bài học của bạn!`);
-}
-
-function createLessonCardHTML(lesson, isDuePage) {
-    const stageText = lesson.completed
-        ? "Hoàn thành 5/5 mốc"
-        : `Mốc ôn ${lesson.stage + 1}/5 (Chu kỳ ${EBBINGHAUS_INTERVALS[lesson.stage]} ngày)`;
-
-    return `
-        <div class="lesson-card">
-            <div class="lesson-info">
-                <span class="badge">${lesson.grade || 'THCS'}</span>
-                <span class="badge">${lesson.category}</span>
-                <span class="badge stage">${stageText}</span>
-                <h3>${lesson.title}</h3>
-                ${lesson.notes ? `<p class="lesson-notes">${lesson.notes}</p>` : ''}
-                <p class="lesson-notes"><strong>Lịch ôn tiếp theo:</strong> ${lesson.nextReview}</p>
-            </div>
-            <div class="lesson-actions">
-                ${lesson.link ? `<a href="${lesson.link}" target="_blank" class="btn-link">Xem bài ↗</a>` : ''}
-                ${!lesson.completed ? `<button class="btn-review" onclick="completeReview(${lesson.id})">✓ Đã ôn xong</button>` : ''}
-                ${!isDuePage ? `<button class="btn-delete" onclick="deleteLesson(${lesson.id})">Xóa</button>` : ''}
-            </div>
-        </div>
-    `;
-}
-
-// Khởi chạy theo hash nếu có
-syncPageFromHash();
+const CURRICULUM = {
+  6: {
+    toan: ["Tập hợp số tự nhiên", "Ước và bội", "Số nguyên tố", "Phân số", "Số thập phân", "Hình học phẳng"],
+    nguvan: ["Truyện cổ tích", "Truyền thuyết", "Thơ lục bát", "Văn miêu tả", "Văn kể chuyện", "Danh từ - Động từ"],
+    tienganh: ["Present Simple", "Present Continuous", "There is/are", "Countable nouns", "Prepositions", "Comparatives"],
+    vatly: ["Đo độ dài", "Đo thể tích", "Khối lượng", "Lực", "Trọng lực", "Nhiệt độ"],
+    sinhhoc: ["Tế bào thực vật", "Rễ - Thân - Lá", "Quang hợp", "Sinh sản thực vật", "Động vật nguyên sinh"],
+    lichsu: ["Thời nguyên thủy", "Văn Lang - Âu Lạc", "Nhà nước phong kiến", "Khởi nghĩa Hai Bà Trưng"],
+    dialy: ["Trái Đất và các chuyển động", "Bản đồ", "Các đới khí hậu", "Địa hình Việt Nam"],
+    tinhoc: ["Cấu trúc máy tính", "Windows cơ bản", "Internet cơ bản", "Soạn thảo Word"],
+    gdcd: ["Quyền trẻ em", "Tự chăm sóc bản thân", "Sống chan hòa", "Lễ độ - Tôn trọng"]
+  },
+  7: {
+    toan: ["Số hữu tỉ", "Số thực", "Tỉ lệ thức", "Hàm số bậc nhất", "Hình học tam giác", "Quan hệ song song"],
+    nguvan: ["Tục ngữ", "Thơ Đường", "Truyện ngắn", "Văn biểu cảm", "Văn nghị luận", "Câu đặc biệt"],
+    tienganh: ["Past Simple", "Future Simple", "Modal verbs", "Adverbs", "Question words", "Present Perfect"],
+    vatly: ["Ánh sáng - Bóng tối", "Gương phẳng", "Gương cầu", "Nguồn âm", "Độ cao âm", "Môi trường truyền âm"],
+    sinhhoc: ["Động vật nguyên sinh", "Ruột khoang", "Thân mềm", "Chân khớp", "Động vật có xương sống"],
+    lichsu: ["Phong kiến phương Đông", "Phong kiến phương Tây", "Nhà Lý - Trần", "Khởi nghĩa Lam Sơn"],
+    dialy: ["Châu Á", "Châu Âu", "Châu Phi", "Khí hậu và thời tiết"],
+    tinhoc: ["Bảng tính Excel cơ bản", "Hàm trong Excel", "Trình chiếu PowerPoint"],
+    gdcd: ["Đạo đức gia đình", "Tình bạn", "Tôn sư trọng đạo", "Đoàn kết - Tương trợ"]
+  },
+  8: {
+    toan: ["Hằng đẳng thức", "Phân tích đa thức", "Phân thức đại số", "Phương trình bậc nhất", "Tứ giác", "Đường trung bình"],
+    nguvan: ["Truyện ngắn hiện đại", "Thơ thất ngôn", "Văn thuyết minh", "Văn tự sự", "Câu ghép", "Câu trần thuật"],
+    tienganh: ["Present Perfect", "Passive Voice", "Reported Speech", "Conditional Type 1", "Comparisons"],
+    vatly: ["Áp suất", "Áp suất chất lỏng", "Lực đẩy Ác-si-mét", "Công cơ học", "Định luật về công", "Nhiệt học"],
+    hoahoc: ["Nguyên tử", "Nguyên tố hóa học", "Đơn chất - Hợp chất", "Công thức hóa học", "Phương trình hóa học", "Mol"],
+    sinhhoc: ["Cơ thể người", "Hệ vận động", "Hệ tuần hoàn", "Hệ hô hấp", "Hệ tiêu hóa"],
+    lichsu: ["Cách mạng tư sản", "Phong trào công nhân", "Chiến tranh thế giới 1", "Cách mạng tháng Mười Nga"],
+    dialy: ["Việt Nam tự nhiên", "Địa hình Việt Nam", "Khí hậu Việt Nam", "Sông ngòi Việt Nam"],
+    tinhoc: ["Lập trình Scratch", "Lệnh điều khiển", "Vòng lặp Scratch"],
+    gdcd: ["Pháp luật và kỷ luật", "Quyền công dân", "Tôn trọng lẽ phải", "Tình bạn trong sáng"]
+  },
+  9: {
+    toan: ["Căn bậc hai", "Hàm số bậc nhất", "Hệ phương trình", "Hàm số y=ax²", "Phương trình bậc 2", "Đường tròn"],
+    nguvan: ["Nghị luận xã hội", "Nghị luận văn học", "Thơ hiện đại", "Truyện ngắn sau 1975", "Liên kết câu", "Nghĩa tường minh - hàm ý"],
+    tienganh: ["Relative Clause", "Conditional Type 2", "Wish clause", "Passive Voice nâng cao", "Tag questions"],
+    vatly: ["Điện trở - Định luật Ôm", "Mạch điện nối tiếp - song song", "Công suất điện", "Từ trường", "Cảm ứng điện từ", "Quang học"],
+    hoahoc: ["Tính chất hóa học của oxit", "Axit - Bazơ", "Muối", "Kim loại", "Phi kim", "Hợp chất hữu cơ"],
+    sinhhoc: ["Di truyền học", "ADN và gen", "Biến dị", "Di truyền người", "Sinh vật và môi trường"],
+    lichsu: ["Chiến tranh thế giới 2", "Chiến tranh lạnh", "Việt Nam 1919-1945", "Việt Nam 1945-nay"],
+    dialy: ["Địa lý dân
