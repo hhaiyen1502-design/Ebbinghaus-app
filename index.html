@@ -1,110 +1,89 @@
-ebbinghaus-study-reminder/
-│
-├── index.html                    # Trang chủ
-├── css/
-│   └── style.css                 # CSS chung
-├── js/
-│   ├── main.js                   # JS chính
-│   ├── lessons-data.js           # Dữ liệu bài học mẫu
-│   └── curriculum-data.js        # Kiến thức trọng tâm THCS
-│
-└── pages/
-    ├── dashboard.html            # Bảng điều khiển nhắc nhở
-    ├── subjects.html             # Chọn môn học
-    ├── curriculum.html           # Kiến thức trọng tâm
-    ├── lessons.html              # Bài học của tôi
-    └── lesson-detail.html        # Chi tiết bài học<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ebbinghaus Study - Nhắc Nhở Học Tập</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebbinghaus Study - Nhắc Nhở Học Tập | HUỲNH HẢI YẾN</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="main-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon">🧠</div>
-        <div>
-          <h1>Ebbinghaus Study</h1>
-          <p class="brand-sub">Nhắc nhở học tập thông minh</p>
-        </div>
-      </div>
-      <nav class="main-nav">
-        <a href="index.html" class="active">🏠 Trang chủ</a>
-        <a href="pages/dashboard.html">⏰ Nhắc nhở</a>
-        <a href="pages/subjects.html">📖 Môn học</a>
-        <a href="pages/curriculum.html">🎯 Trọng tâm</a>
-        <a href="pages/lessons.html">📝 Bài của tôi</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <h2>Học ít hơn, nhớ lâu hơn</h2>
-      <p>Ứng dụng áp dụng <strong>đường cong quên lãng Ebbinghaus</strong> giúp bạn ôn tập đúng thời điểm vàng: <em>1 ngày – 3 ngày – 7 ngày – 15 ngày – 30 ngày</em>.</p>
-      <div class="hero-actions">
-        <a href="pages/dashboard.html" class="btn btn-primary">⏰ Xem nhắc nhở hôm nay</a>
-        <a href="pages/subjects.html" class="btn btn-outline">📖 Khám phá môn học</a>
+<header class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <h1>Ebbinghaus Study</h1>
+        <p class="brand-sub">Nhắc nhở học tập thông minh</p>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="curve-card">
-        <div class="curve-title">📉 Đường cong quên lãng</div>
-        <svg viewBox="0 0 300 150" class="curve-svg">
-          <path d="M10,20 C60,40 90,110 290,130" stroke="#6366f1" stroke-width="3" fill="none"/>
-          <path d="M10,20 C60,30 90,70 290,80" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
-        </svg>
-        <div class="curve-legend">
-          <span><i class="dot dot-red"></i> Không ôn</span>
-          <span><i class="dot dot-green"></i> Có ôn Ebbinghaus</span>
-        </div>
+    <nav class="main-nav">
+      <a href="index.html" class="active">🏠 Trang chủ</a>
+      <a href="pages/dashboard.html">⏰ Nhắc nhở</a>
+      <a href="pages/subjects.html">📖 Môn học</a>
+      <a href="pages/curriculum.html">🎯 Trọng tâm</a>
+      <a href="pages/lessons.html">📝 Bài của tôi</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Học ít hơn, nhớ lâu hơn</h2>
+    <p>Áp dụng <strong>đường cong quên lãng Ebbinghaus</strong> giúp bạn ôn tập đúng thời điểm vàng: <em>1 – 3 – 7 – 15 – 30 ngày</em>.</p>
+    <div class="hero-actions">
+      <a href="pages/dashboard.html" class="btn btn-primary">⏰ Xem nhắc nhở hôm nay</a>
+      <a href="pages/subjects.html" class="btn btn-outline">📖 Khám phá môn học</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="curve-card">
+      <div class="curve-title">📉 Đường cong quên lãng</div>
+      <svg viewBox="0 0 300 150" class="curve-svg">
+        <path d="M10,20 C60,40 90,110 290,130" stroke="#6366f1" stroke-width="3" fill="none"/>
+        <path d="M10,20 C60,30 90,70 290,80" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+      </svg>
+      <div class="curve-legend">
+        <span><i class="dot dot-red"></i> Không ôn</span>
+        <span><i class="dot dot-green"></i> Có ôn Ebbinghaus</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- TÍNH NĂNG -->
-  <section class="features">
-    <h2 class="section-title">✨ Tính năng nổi bật</h2>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-icon">⏰</div>
-        <h3>Nhắc nhở tự động</h3>
-        <p>Tự động nhắc ôn bài theo chu kỳ 1-3-7-15-30 ngày.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📚</div>
-        <h3>4 khối THCS</h3>
-        <p>Đầy đủ kiến thức trọng tâm lớp 6, 7, 8, 9.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💾</div>
-        <h3>Lưu bài của bạn</h3>
-        <p>Ghi chú, lưu bài học cá nhân trên trình duyệt.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔗</div>
-        <h3>Link bài học mẫu</h3>
-        <p>Kho bài giảng mẫu phong phú cho mọi môn.</p>
-      </div>
+<section class="features">
+  <h2 class="section-title">✨ Tính năng nổi bật</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⏰</div>
+      <h3>Nhắc nhở tự động</h3>
+      <p>Chu kỳ 1-3-7-15-30 ngày theo Ebbinghaus.</p>
     </div>
-  </section>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>4 khối THCS</h3>
+      <p>Trọng tâm đầy đủ lớp 6, 7, 8, 9.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💾</div>
+      <h3>Lưu bài của bạn</h3>
+      <p>Ghi chú, lưu bài học cá nhân.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔗</div>
+      <h3>Link bài học mẫu</h3>
+      <p>Kho bài giảng cho mọi môn.</p>
+    </div>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer class="main-footer">
-    <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ứng dụng Nhắc Nhở Học Tập Ebbinghaus</p>
-    <p class="footer-sub">Made with ❤️ for THCS students</p>
-  </footer>
+<footer class="main-footer">
+  <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ứng dụng Nhắc Nhở Học Tập Ebbinghaus</p>
+  <p class="footer-sub">Made with ❤️ for THCS students</p>
+</footer>
 
-  <script src="js/main.js"></script>
 </body>
-</html>/* ============ RESET ============ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -131,18 +110,26 @@ body {
   min-height: 100vh;
 }
 
-/* ============ HEADER ============ */
+a { color: inherit; }
+
+/* ===== HEADER ===== */
 .main-header {
   background: rgba(255,255,255,0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 100;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 .header-inner {
-  max-width: 1200px; margin: 0 auto;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 14px 24px;
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-icon {
@@ -162,17 +149,20 @@ body {
   border-radius: 10px;
   text-decoration: none;
   color: var(--text-muted);
-  font-size: 0.9rem; font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 500;
   transition: all 0.2s;
 }
-.main-nav a:hover, .main-nav a.active {
+.main-nav a:hover,
+.main-nav a.active {
   background: #eef2ff;
   color: var(--primary);
 }
 
-/* ============ HERO ============ */
+/* ===== HERO ===== */
 .hero {
-  max-width: 1200px; margin: 0 auto;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 60px 24px;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -180,32 +170,44 @@ body {
   align-items: center;
 }
 .hero-content h2 {
-  font-size: 2.6rem; font-weight: 800;
-  line-height: 1.2; margin-bottom: 16px;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
-.hero-content p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 24px; }
+.hero-content p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
+/* ===== BUTTONS ===== */
 .btn {
   display: inline-block;
   padding: 12px 22px;
   border-radius: 12px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s;
   border: none;
   cursor: pointer;
   font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s;
 }
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: white;
   box-shadow: 0 4px 16px rgba(99,102,241,0.4);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.5); }
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.5);
+}
 .btn-outline {
   border: 2px solid var(--primary);
   color: var(--primary);
@@ -214,8 +216,8 @@ body {
 .btn-outline:hover { background: var(--primary); color: white; }
 .btn-danger { background: var(--danger); color: white; }
 .btn-success { background: var(--secondary); color: white; }
-
-/* Curve card */
+.btn-small { padding: 6px 14px; font-size: 0.85rem; }
+/* ===== CURVE CARD ===== */
 .curve-card {
   background: var(--card-bg);
   border-radius: var(--radius);
@@ -224,14 +226,33 @@ body {
 }
 .curve-title { font-weight: 700; margin-bottom: 12px; }
 .curve-svg { width: 100%; height: auto; }
-.curve-legend { display: flex; gap: 16px; font-size: 0.85rem; margin-top: 10px; }
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.curve-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+.dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
 .dot-red { background: var(--primary); }
 .dot-green { background: var(--secondary); }
 
-/* ============ FEATURES ============ */
-.features { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
-.section-title { font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 40px; }
+/* ===== FEATURES ===== */
+.features {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 40px;
+}
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -245,30 +266,44 @@ body {
   transition: all 0.3s;
   border: 1px solid transparent;
 }
-.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
 .feature-icon { font-size: 2rem; margin-bottom: 12px; }
 .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
 .feature-card p { color: var(--text-muted); font-size: 0.9rem; }
 
-/* ============ FOOTER ============ */
+/* ===== FOOTER ===== */
 .main-footer {
-  background: #0f172a; color: #cbd5e1;
-  text-align: center; padding: 28px 24px;
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 28px 24px;
   font-size: 0.9rem;
 }
 .main-footer strong { color: #a5b4fc; }
 .footer-sub { font-size: 0.8rem; color: #64748b; margin-top: 6px; }
 
-/* ============ PAGE LAYOUT ============ */
-.page-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+/* ===== PAGE LAYOUT ===== */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
 .page-header { margin-bottom: 30px; }
 .page-header h2 { font-size: 1.8rem; font-weight: 800; }
 .page-header p { color: var(--text-muted); margin-top: 6px; }
-.breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
 .breadcrumb a { color: var(--primary); text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
 
-/* ============ CARD GRID (subjects, grades) ============ */
+/* ===== CARD GRID ===== */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -285,8 +320,6 @@ body {
   display: block;
   transition: all 0.3s;
   border: 2px solid transparent;
-  position: relative;
-  overflow: hidden;
 }
 .clickable-card:hover {
   transform: translateY(-4px);
@@ -295,33 +328,51 @@ body {
 }
 .clickable-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .clickable-card .subtitle { font-size: 0.85rem; color: var(--text-muted); }
-.clickable-card .card-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+.clickable-card .card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  display: block;
+}
 
-/* Grade tabs */
+/* ===== GRADE TABS ===== */
 .grade-tabs {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px;
-  background: white; padding: 8px; border-radius: 14px;
-  box-shadow: var(--shadow); width: fit-content;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  background: white;
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  width: fit-content;
 }
 .grade-tab {
-  padding: 10px 22px; border-radius: 10px;
-  border: none; background: transparent;
-  cursor: pointer; font-weight: 600;
-  color: var(--text-muted); transition: all 0.2s;
-  font-family: inherit; font-size: 0.95rem;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  font-family: inherit;
+  font-size: 0.95rem;
 }
 .grade-tab.active { background: var(--primary); color: white; }
 .grade-tab:hover:not(.active) { background: #eef2ff; color: var(--primary); }
 
-/* ============ LESSON / REMINDER CARDS ============ */
+/* ===== REMINDERS ===== */
 .reminder-list { display: flex; flex-direction: column; gap: 14px; }
 .reminder-card {
   background: var(--card-bg);
   border-radius: var(--radius);
   padding: 20px 24px;
   box-shadow: var(--shadow);
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 16px; flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
   border-left: 5px solid var(--primary);
 }
 .reminder-card.overdue { border-left-color: var(--danger); }
@@ -330,15 +381,17 @@ body {
 .reminder-info .meta { font-size: 0.82rem; color: var(--text-muted); }
 .badge {
   display: inline-block;
-  padding: 4px 12px; border-radius: 999px;
-  font-size: 0.75rem; font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 .badge-danger { background: #fee2e2; color: var(--danger); }
 .badge-warning { background: #fef3c7; color: #b45309; }
 .badge-success { background: #d1fae5; color: #047857; }
 .badge-info { background: #e0e7ff; color: var(--primary-dark); }
 
-/* ============ FORM ============ */
+/* ===== FORMS ===== */
 .form-card {
   background: var(--card-bg);
   border-radius: var(--radius);
@@ -348,59 +401,95 @@ body {
 }
 .form-group { margin-bottom: 18px; }
 .form-group label {
-  display: block; font-weight: 600;
-  font-size: 0.9rem; margin-bottom: 8px;
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
 }
 .form-group input,
 .form-group select,
 .form-group textarea {
-  width: 100%; padding: 12px 14px;
+  width: 100%;
+  padding: 12px 14px;
   border: 2px solid var(--border);
   border-radius: 10px;
-  font-family: inherit; font-size: 0.95rem;
+  font-family: inherit;
+  font-size: 0.95rem;
   transition: border 0.2s;
   background: white;
 }
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  outline: none; border-color: var(--primary);
+  outline: none;
+  border-color: var(--primary);
 }
 .form-group textarea { min-height: 90px; resize: vertical; }
 
-/* ============ EMPTY STATE ============ */
+/* ===== EMPTY STATE ===== */
 .empty-state {
-  text-align: center; padding: 60px 20px;
-  background: var(--card-bg); border-radius: var(--radius);
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 .empty-state .icon { font-size: 3rem; margin-bottom: 16px; }
 .empty-state h3 { margin-bottom: 8px; }
 .empty-state p { color: var(--text-muted); margin-bottom: 20px; }
 
-/* ============ TOPIC LIST (curriculum) ============ */
+/* ===== TOPICS ===== */
 .topic-list { display: flex; flex-direction: column; gap: 12px; }
 .topic-item {
-  background: var(--card-bg); border-radius: 12px;
+  background: var(--card-bg);
+  border-radius: 12px;
   padding: 16px 20px;
   border: 1px solid var(--border);
-  display: flex; justify-content: space-between;
-  align-items: start; gap: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
   transition: all 0.2s;
 }
 .topic-item:hover { border-color: var(--primary); transform: translateX(4px); }
 .topic-item h4 { font-size: 1rem; margin-bottom: 4px; }
 .topic-item p { font-size: 0.85rem; color: var(--text-muted); }
 
-/* ============ RESPONSIVE ============ */
+/* ===== LESSON LINK ===== */
+.lesson-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s;
+}
+.lesson-link:hover { border-color: var(--primary); background: #eef2ff; }
+.lesson-link .url {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-  .hero { grid-template-columns: 1fr; padding: 40px 20px; text-align: center; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+    text-align: center;
+  }
   .hero-content h2 { font-size: 1.9rem; }
   .hero-actions { justify-content: center; }
   .header-inner { justify-content: center; }
   .main-nav { justify-content: center; }
   .main-nav a { font-size: 0.8rem; padding: 6px 10px; }
-}// ============================================
+}
+// ============================================
 // BÀI HỌC MẪU — Link tham khảo cho tất cả môn THCS
 // Tác giả: HUỲNH HẢI YẾN
 // ============================================
@@ -409,7 +498,6 @@ const SAMPLE_LESSONS = {
   toan: {
     name: "Toán",
     icon: "🔢",
-    color: "#6366f1",
     lessons: [
       { title: "Toán 6 - Tập hợp và phần tử", url: "https://olm.vn/chu-de/tap-hop-va-phan-tu", grade: 6 },
       { title: "Toán 7 - Số hữu tỉ", url: "https://olm.vn/chu-de/so-huu-ti", grade: 7 },
@@ -420,7 +508,6 @@ const SAMPLE_LESSONS = {
   nguvan: {
     name: "Ngữ Văn",
     icon: "📖",
-    color: "#ec4899",
     lessons: [
       { title: "Văn 6 - Truyện cổ tích", url: "https://olm.vn/chu-de/truyen-co-tich", grade: 6 },
       { title: "Văn 7 - Tục ngữ", url: "https://olm.vn/chu-de/tuc-ngu", grade: 7 },
@@ -431,7 +518,6 @@ const SAMPLE_LESSONS = {
   tienganh: {
     name: "Tiếng Anh",
     icon: "🌍",
-    color: "#f59e0b",
     lessons: [
       { title: "Anh 6 - Present Simple", url: "https://olm.vn/chu-de/present-simple", grade: 6 },
       { title: "Anh 7 - Past Simple", url: "https://olm.vn/chu-de/past-simple", grade: 7 },
@@ -442,7 +528,6 @@ const SAMPLE_LESSONS = {
   vatly: {
     name: "Vật Lý",
     icon: "⚛️",
-    color: "#06b6d4",
     lessons: [
       { title: "Lý 6 - Đo độ dài", url: "https://olm.vn/chu-de/do-do-dai", grade: 6 },
       { title: "Lý 7 - Ánh sáng", url: "https://olm.vn/chu-de/anh-sang", grade: 7 },
@@ -453,7 +538,6 @@ const SAMPLE_LESSONS = {
   hoahoc: {
     name: "Hóa Học",
     icon: "🧪",
-    color: "#10b981",
     lessons: [
       { title: "Hóa 8 - Nguyên tử", url: "https://olm.vn/chu-de/nguyen-tu", grade: 8 },
       { title: "Hóa 9 - Axit - Bazơ", url: "https://olm.vn/chu-de/axit-bazo", grade: 9 }
@@ -462,7 +546,6 @@ const SAMPLE_LESSONS = {
   sinhhoc: {
     name: "Sinh Học",
     icon: "🌱",
-    color: "#84cc16",
     lessons: [
       { title: "Sinh 6 - Thực vật", url: "https://olm.vn/chu-de/thuc-vat", grade: 6 },
       { title: "Sinh 7 - Động vật", url: "https://olm.vn/chu-de/dong-vat", grade: 7 },
@@ -473,7 +556,6 @@ const SAMPLE_LESSONS = {
   lichsu: {
     name: "Lịch Sử",
     icon: "🏛️",
-    color: "#a855f7",
     lessons: [
       { title: "Sử 6 - Thời nguyên thủy", url: "https://olm.vn/chu-de/nguyen-thuy", grade: 6 },
       { title: "Sử 7 - Phong kiến VN", url: "https://olm.vn/chu-de/phong-kien", grade: 7 },
@@ -484,7 +566,6 @@ const SAMPLE_LESSONS = {
   dialy: {
     name: "Địa Lý",
     icon: "🗺️",
-    color: "#14b8a6",
     lessons: [
       { title: "Địa 6 - Trái Đất", url: "https://olm.vn/chu-de/trai-dat", grade: 6 },
       { title: "Địa 7 - Châu lục", url: "https://olm.vn/chu-de/chau-luc", grade: 7 },
@@ -495,7 +576,6 @@ const SAMPLE_LESSONS = {
   tinhoc: {
     name: "Tin Học",
     icon: "💻",
-    color: "#3b82f6",
     lessons: [
       { title: "Tin 6 - Máy tính cơ bản", url: "https://olm.vn/chu-de/may-tinh", grade: 6 },
       { title: "Tin 7 - Bảng tính Excel", url: "https://olm.vn/chu-de/excel", grade: 7 },
@@ -506,7 +586,6 @@ const SAMPLE_LESSONS = {
   gdcd: {
     name: "GDCD",
     icon: "⚖️",
-    color: "#f43f5e",
     lessons: [
       { title: "GDCD 6 - Quyền trẻ em", url: "https://olm.vn/chu-de/quyen-tre-em", grade: 6 },
       { title: "GDCD 7 - Đạo đức", url: "https://olm.vn/chu-de/dao-duc", grade: 7 },
@@ -514,52 +593,477 @@ const SAMPLE_LESSONS = {
       { title: "GDCD 9 - Công dân", url: "https://olm.vn/chu-de/cong-dan", grade: 9 }
     ]
   }
-};// ============================================
-// KIẾN THỨC TRỌNG TÂM THCS — Lớp 6, 7, 8, 9
-// Tác giả: HUỲNH HẢI YẾN
-// ============================================
+};
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nhắc nhở hôm nay — Ebbinghaus</title>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div><h1>Ebbinghaus Study</h1><p class="brand-sub">Nhắc nhở</p></div>
+    </div>
+    <nav class="main-nav">
+      <a href="../index.html">🏠 Trang chủ</a>
+      <a href="dashboard.html" class="active">⏰ Nhắc nhở</a>
+      <a href="subjects.html">📖 Môn học</a>
+      <a href="curriculum.html">🎯 Trọng tâm</a>
+      <a href="lessons.html">📝 Bài của tôi</a>
+    </nav>
+  </div>
+</header>
 
-const CURRICULUM = {
-  6: {
-    toan: ["Tập hợp số tự nhiên", "Ước và bội", "Số nguyên tố", "Phân số", "Số thập phân", "Hình học phẳng"],
-    nguvan: ["Truyện cổ tích", "Truyền thuyết", "Thơ lục bát", "Văn miêu tả", "Văn kể chuyện", "Danh từ - Động từ"],
-    tienganh: ["Present Simple", "Present Continuous", "There is/are", "Countable nouns", "Prepositions", "Comparatives"],
-    vatly: ["Đo độ dài", "Đo thể tích", "Khối lượng", "Lực", "Trọng lực", "Nhiệt độ"],
-    sinhhoc: ["Tế bào thực vật", "Rễ - Thân - Lá", "Quang hợp", "Sinh sản thực vật", "Động vật nguyên sinh"],
-    lichsu: ["Thời nguyên thủy", "Văn Lang - Âu Lạc", "Nhà nước phong kiến", "Khởi nghĩa Hai Bà Trưng"],
-    dialy: ["Trái Đất và các chuyển động", "Bản đồ", "Các đới khí hậu", "Địa hình Việt Nam"],
-    tinhoc: ["Cấu trúc máy tính", "Windows cơ bản", "Internet cơ bản", "Soạn thảo Word"],
-    gdcd: ["Quyền trẻ em", "Tự chăm sóc bản thân", "Sống chan hòa", "Lễ độ - Tôn trọng"]
-  },
-  7: {
-    toan: ["Số hữu tỉ", "Số thực", "Tỉ lệ thức", "Hàm số bậc nhất", "Hình học tam giác", "Quan hệ song song"],
-    nguvan: ["Tục ngữ", "Thơ Đường", "Truyện ngắn", "Văn biểu cảm", "Văn nghị luận", "Câu đặc biệt"],
-    tienganh: ["Past Simple", "Future Simple", "Modal verbs", "Adverbs", "Question words", "Present Perfect"],
-    vatly: ["Ánh sáng - Bóng tối", "Gương phẳng", "Gương cầu", "Nguồn âm", "Độ cao âm", "Môi trường truyền âm"],
-    sinhhoc: ["Động vật nguyên sinh", "Ruột khoang", "Thân mềm", "Chân khớp", "Động vật có xương sống"],
-    lichsu: ["Phong kiến phương Đông", "Phong kiến phương Tây", "Nhà Lý - Trần", "Khởi nghĩa Lam Sơn"],
-    dialy: ["Châu Á", "Châu Âu", "Châu Phi", "Khí hậu và thời tiết"],
-    tinhoc: ["Bảng tính Excel cơ bản", "Hàm trong Excel", "Trình chiếu PowerPoint"],
-    gdcd: ["Đạo đức gia đình", "Tình bạn", "Tôn sư trọng đạo", "Đoàn kết - Tương trợ"]
-  },
-  8: {
-    toan: ["Hằng đẳng thức", "Phân tích đa thức", "Phân thức đại số", "Phương trình bậc nhất", "Tứ giác", "Đường trung bình"],
-    nguvan: ["Truyện ngắn hiện đại", "Thơ thất ngôn", "Văn thuyết minh", "Văn tự sự", "Câu ghép", "Câu trần thuật"],
-    tienganh: ["Present Perfect", "Passive Voice", "Reported Speech", "Conditional Type 1", "Comparisons"],
-    vatly: ["Áp suất", "Áp suất chất lỏng", "Lực đẩy Ác-si-mét", "Công cơ học", "Định luật về công", "Nhiệt học"],
-    hoahoc: ["Nguyên tử", "Nguyên tố hóa học", "Đơn chất - Hợp chất", "Công thức hóa học", "Phương trình hóa học", "Mol"],
-    sinhhoc: ["Cơ thể người", "Hệ vận động", "Hệ tuần hoàn", "Hệ hô hấp", "Hệ tiêu hóa"],
-    lichsu: ["Cách mạng tư sản", "Phong trào công nhân", "Chiến tranh thế giới 1", "Cách mạng tháng Mười Nga"],
-    dialy: ["Việt Nam tự nhiên", "Địa hình Việt Nam", "Khí hậu Việt Nam", "Sông ngòi Việt Nam"],
-    tinhoc: ["Lập trình Scratch", "Lệnh điều khiển", "Vòng lặp Scratch"],
-    gdcd: ["Pháp luật và kỷ luật", "Quyền công dân", "Tôn trọng lẽ phải", "Tình bạn trong sáng"]
-  },
-  9: {
-    toan: ["Căn bậc hai", "Hàm số bậc nhất", "Hệ phương trình", "Hàm số y=ax²", "Phương trình bậc 2", "Đường tròn"],
-    nguvan: ["Nghị luận xã hội", "Nghị luận văn học", "Thơ hiện đại", "Truyện ngắn sau 1975", "Liên kết câu", "Nghĩa tường minh - hàm ý"],
-    tienganh: ["Relative Clause", "Conditional Type 2", "Wish clause", "Passive Voice nâng cao", "Tag questions"],
-    vatly: ["Điện trở - Định luật Ôm", "Mạch điện nối tiếp - song song", "Công suất điện", "Từ trường", "Cảm ứng điện từ", "Quang học"],
-    hoahoc: ["Tính chất hóa học của oxit", "Axit - Bazơ", "Muối", "Kim loại", "Phi kim", "Hợp chất hữu cơ"],
-    sinhhoc: ["Di truyền học", "ADN và gen", "Biến dị", "Di truyền người", "Sinh vật và môi trường"],
-    lichsu: ["Chiến tranh thế giới 2", "Chiến tranh lạnh", "Việt Nam 1919-1945", "Việt Nam 1945-nay"],
-    dialy: ["Địa lý dân
+<div class="page-container">
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / Nhắc nhở</div>
+    <h2>⏰ Nhắc nhở hôm nay</h2>
+    <p>Các bài đến hạn ôn theo chu kỳ Ebbinghaus 1-3-7-15-30 ngày</p>
+  </div>
+  <div id="dueList" class="reminder-list"></div>
+
+  <h3 style="margin:40px 0 16px;font-size:1.2rem;">📅 Sắp tới (7 ngày)</h3>
+  <div id="upcomingList" class="reminder-list"></div>
+</div>
+
+<footer class="main-footer">
+  <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ebbinghaus Study</p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+function renderCard(item, isDue) {
+  const { lesson, dayIndex, schedule } = item;
+  const cls = isDue ? 'overdue' : '';
+  const badge = isDue
+    ? '<span class="badge badge-danger">Đến hạn</span>'
+    : '<span class="badge badge-warning">Sắp tới</span>';
+  return `
+    <div class="reminder-card ${cls}">
+      <div class="reminder-info">
+        <h3>${lesson.title}</h3>
+        <div class="meta">
+          ${lesson.subject || 'Môn học'} • Ôn lần ${dayIndex + 1} (ngày ${schedule.day})
+          • Hạn: ${formatDate(schedule.dueAt)}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        ${badge}
+        ${isDue ? `<button class="btn btn-success btn-small" onclick="doReview('${lesson.id}',${dayIndex})">✓ Đã ôn</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function doReview(id, idx) {
+  markReviewed(id, idx);
+  location.reload();
+}
+
+const due = getDueToday();
+const up = getUpcoming(7);
+
+document.getElementById('dueList').innerHTML = due.length
+  ? due.map(d => renderCard(d, true)).join('')
+  : `<div class="empty-state"><div class="icon">🎉</div><h3>Tuyệt vời!</h3><p>Hôm nay bạn không có bài nào đến hạn ôn.</p></div>`;
+
+document.getElementById('upcomingList').innerHTML = up.length
+  ? up.map(u => renderCard(u, false)).join('')
+  : `<p style="color:var(--text-muted);">Không có bài nào trong 7 ngày tới.</p>`;
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Môn học — Ebbinghaus</title>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div><h1>Ebbinghaus Study</h1><p class="brand-sub">Môn học</p></div>
+    </div>
+    <nav class="main-nav">
+      <a href="../index.html">🏠 Trang chủ</a>
+      <a href="dashboard.html">⏰ Nhắc nhở</a>
+      <a href="subjects.html" class="active">📖 Môn học</a>
+      <a href="curriculum.html">🎯 Trọng tâm</a>
+      <a href="lessons.html">📝 Bài của tôi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-container">
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / Môn học</div>
+    <h2>📖 Chọn môn học</h2>
+    <p>Bấm vào một môn để xem các bài học mẫu</p>
+  </div>
+  <div id="subjectGrid" class="card-grid"></div>
+</div>
+
+<footer class="main-footer">
+  <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ebbinghaus Study</p>
+</footer>
+
+<script src="../js/lessons-data.js"></script>
+<script>
+const grid = document.getElementById('subjectGrid');
+Object.entries(SAMPLE_LESSONS).forEach(([key, s]) => {
+  const card = document.createElement('a');
+  card.className = 'clickable-card';
+  card.href = 'lesson-detail.html?subject=' + key;
+  card.innerHTML = `
+    <span class="card-icon">${s.icon}</span>
+    <h3>${s.name}</h3>
+    <p class="subtitle">${s.lessons.length} bài học mẫu</p>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài học mẫu — Ebbinghaus</title>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div><h1>Ebbinghaus Study</h1><p class="brand-sub">Bài học mẫu</p></div>
+    </div>
+    <nav class="main-nav">
+      <a href="../index.html">🏠 Trang chủ</a>
+      <a href="dashboard.html">⏰ Nhắc nhở</a>
+      <a href="subjects.html" class="active">📖 Môn học</a>
+      <a href="curriculum.html">🎯 Trọng tâm</a>
+      <a href="lessons.html">📝 Bài của tôi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-container">
+  <div class="page-header">
+    <div class="breadcrumb">
+      <a href="../index.html">Trang chủ</a> /
+      <a href="subjects.html">Môn học</a> /
+      <span id="crumbSubject">...</span>
+    </div>
+    <h2 id="subjectTitle">📖 Bài học</h2>
+    <p>Chọn một bài để mở link gốc, hoặc lưu vào danh sách nhắc nhở</p>
+  </div>
+  <div id="lessonList" class="reminder-list"></div>
+</div>
+
+<footer class="main-footer">
+  <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ebbinghaus Study</p>
+</footer>
+
+<script src="../js/lessons-data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const key = params.get('subject') || 'toan';
+const data = SAMPLE_LESSONS[key] || SAMPLE_LESSONS.toan;
+
+document.getElementById('crumbSubject').textContent = data.name;
+document.getElementById('subjectTitle').textContent = data.icon + ' ' + data.name;
+
+const list = document.getElementById('lessonList');
+data.lessons.forEach(les => {
+  const div = document.createElement('div');
+  div.className = 'reminder-card';
+  div.innerHTML = `
+    <div class="reminder-info">
+      <h3>${les.title}</h3>
+      <div class="meta">
+        <a href="${les.url}" target="_blank" class="url">${les.url}</a>
+        • Lớp ${les.grade}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="${les.url}" target="_blank" class="btn btn-outline btn-small">🔗 Mở link</a>
+      <button class="btn btn-primary btn-small" onclick="saveThisLesson('${les.title.replace(/'/g, "\\'")}','${data.name}')">💾 Lưu bài</button>
+    </div>
+  `;
+  list.appendChild(div);
+});
+
+function saveThisLesson(title, subject) {
+  addLesson({ title, subject, note: '', url: '' });
+  alert('✅ Đã lưu "' + title + '"!\nBài sẽ được nhắc ôn theo Ebbinghaus 1-3-7-15-30 ngày.');
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kiến thức trọng tâm — Ebbinghaus</title>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div><h1>Ebbinghaus Study</h1><p class="brand-sub">Trọng tâm</p></div>
+    </div>
+    <nav class="main-nav">
+      <a href="../index.html">🏠 Trang chủ</a>
+      <a href="dashboard.html">⏰ Nhắc nhở</a>
+      <a href="subjects.html">📖 Môn học</a>
+      <a href="curriculum.html" class="active">🎯 Trọng tâm</a>
+      <a href="lessons.html">📝 Bài của tôi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-container">
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / Trọng tâm</div>
+    <h2>🎯 Kiến thức trọng tâm THCS</h2>
+    <p>Chọn khối lớp → chọn môn → xem chủ đề trọng tâm cả năm</p>
+  </div>
+
+  <div class="grade-tabs" id="gradeTabs">
+    <button class="grade-tab active" data-grade="6">Lớp 6</button>
+    <button class="grade-tab" data-grade="7">Lớp 7</button>
+    <button class="grade-tab" data-grade="8">Lớp 8</button>
+    <button class="grade-tab" data-grade="9">Lớp 9</button>
+  </div>
+
+  <div id="subjectGrid" class="card-grid"></div>
+  <div id="topicPanel" style="margin-top:40px;display:none;">
+    <h3 id="topicTitle" style="margin-bottom:16px;"></h3>
+    <div id="topicList" class="topic-list"></div>
+  </div>
+</div>
+
+<footer class="main-footer">
+  <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ebbinghaus Study</p>
+</footer>
+
+<script src="../js/curriculum-data.js"></script>
+<script src="../js/main.js"></script>
+<script>
+let currentGrade = 6;
+const SUBJECT_ORDER = ['toan','nguvan','tienganh','vatly','hoahoc','sinhhoc','lichsu','dialy','tinhoc','gdcd'];
+
+function renderSubjects() {
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = '';
+  const data = CURRICULUM[currentGrade] || {};
+  SUBJECT_ORDER.forEach(key => {
+    if (!data[key]) return;
+    const meta = SUBJECT_META[key] || { name: key, icon: '📘' };
+    const card = document.createElement('div');
+    card.className = 'clickable-card';
+    card.innerHTML = `
+      <span class="card-icon">${meta.icon}</span>
+      <h3>${meta.name}</h3>
+      <p class="subtitle">${data[key].length} chủ đề trọng tâm</p>
+    `;
+    card.onclick = () => showTopics(key);
+    grid.appendChild(card);
+  });
+  document.getElementById('topicPanel').style.display = 'none';
+}
+
+function showTopics(subjectKey) {
+  const meta = SUBJECT_META[subjectKey] || { name: subjectKey, icon: '📘' };
+  const topics = CURRICULUM[currentGrade][subjectKey] || [];
+  document.getElementById('topicTitle').textContent = `${meta.icon} ${meta.name} — Lớp ${currentGrade}`;
+  const list = document.getElementById('topicList');
+  list.innerHTML = '';
+  topics.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'topic-item';
+    div.innerHTML = `
+      <div>
+        <h4>${i + 1}. ${t}</h4>
+        <p>Trọng tâm cả năm — Lớp ${currentGrade}</p>
+      </div>
+      <button class="btn btn-primary btn-small" onclick="saveTopic('${t.replace(/'/g, "\\'")}','${meta.name}')">💾 Lưu</button>
+    `;
+    list.appendChild(div);
+  });
+  document.getElementById('topicPanel').style.display = 'block';
+  document.getElementById('topicPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function saveTopic(topicName, subjectName) {
+  addLesson({
+    title: topicName,
+    subject: subjectName + ' - Lớp ' + currentGrade,
+    note: 'Kiến thức trọng tâm',
+    url: ''
+  });
+  alert('✅ Đã lưu chủ đề "' + topicName + '" vào danh sách nhắc nhở!');
+}
+
+document.querySelectorAll('.grade-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentGrade = parseInt(tab.dataset.grade);
+    renderSubjects();
+  };
+});
+
+renderSubjects();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài học của tôi — Ebbinghaus</title>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="main-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div><h1>Ebbinghaus Study</h1><p class="brand-sub">Bài của tôi</p></div>
+    </div>
+    <nav class="main-nav">
+      <a href="../index.html">🏠 Trang chủ</a>
+      <a href="dashboard.html">⏰ Nhắc nhở</a>
+      <a href="subjects.html">📖 Môn học</a>
+      <a href="curriculum.html">🎯 Trọng tâm</a>
+      <a href="lessons.html" class="active">📝 Bài của tôi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-container">
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / Bài của tôi</div>
+    <h2>📝 Bài học của tôi</h2>
+    <p>Tự lưu bài học của bạn — sẽ được nhắc ôn theo chu kỳ Ebbinghaus</p>
+  </div>
+
+  <div class="form-card" style="margin-bottom:40px;">
+    <h3 style="margin-bottom:18px;">➕ Thêm bài học mới</h3>
+    <div class="form-group">
+      <label for="inTitle">Tên bài học *</label>
+      <input type="text" id="inTitle" placeholder="VD: Ôn tập chương 1 - Hàm số">
+    </div>
+    <div class="form-group">
+      <label for="inSubject">Môn học</label>
+      <select id="inSubject">
+        <option value="Toán">Toán</option>
+        <option value="Ngữ Văn">Ngữ Văn</option>
+        <option value="Tiếng Anh">Tiếng Anh</option>
+        <option value="Vật Lý">Vật Lý</option>
+        <option value="Hóa Học">Hóa Học</option>
+        <option value="Sinh Học">Sinh Học</option>
+        <option value="Lịch Sử">Lịch Sử</option>
+        <option value="Địa Lý">Địa Lý</option>
+        <option value="Tin Học">Tin Học</option>
+        <option value="GDCD">GDCD</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="inUrl">Link bài học (nếu có)</label>
+      <input type="url" id="inUrl" placeholder="https://...">
+    </div>
+    <div class="form-group">
+      <label for="inNote">Ghi chú</label>
+      <textarea id="inNote" placeholder="Nội dung cần nhớ, từ khóa quan trọng..."></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="handleAdd()">💾 Lưu & lên lịch nhắc</button>
+  </div>
+
+  <h3 style="margin-bottom:16px;">📚 Danh sách bài đã lưu (<span id="count">0</span>)</h3>
+  <div id="myLessons" class="reminder-list"></div>
+</div>
+
+<footer class="main-footer">
+  <p>© 2025 <strong>HUỲNH HẢI YẾN</strong> — Ebbinghaus Study</p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+function render() {
+  const list = getLessons();
+  document.getElementById('count').textContent = list.length;
+  const box = document.getElementById('myLessons');
+
+  if (!list.length) {
+    box.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📭</div>
+        <h3>Chưa có bài nào</h3>
+        <p>Hãy thêm bài học đầu tiên ở form phía trên!</p>
+      </div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(l => {
+    const doneCount = l.schedules.filter(s => s.done).length;
+    const next = l.schedules.find(s => !s.done);
+    const nextText = next ? `Lần ${next.day} ngày — hạn ${formatDate(next.dueAt)}` : '✅ Đã hoàn thành tất cả';
+    return `
+      <div class="reminder-card">
+        <div class="reminder-info">
+          <h3>${l.title}</h3>
+          <div class="meta">
+            ${l.subject || 'Chưa rõ môn'} • Đã ôn ${doneCount}/5 lần • ${nextText}
+            ${l.url ? `<br><a href="${l.url}" target="_blank" class="url">${l.url}</a>` : ''}
+            ${l.note ? `<br><em style="font-size:0.82rem;">📝 ${l.note}</em>` : ''}
+          </div>
+        </div>
+        <button class="btn btn-danger btn-small" onclick="handleDelete('${l.id}')">🗑 Xóa</button>
+      </div>`;
+  }).join('');
+}
+
+function handleAdd() {
+  const title = document.getElementById('inTitle').value.trim();
+  if (!title) { alert('⚠️ Vui lòng nhập tên bài học!'); return; }
+  addLesson({
+    title,
+    subject: document.getElementById('inSubject').value,
+    url: document.getElementById('inUrl').value.trim(),
+    note: document.getElementById('inNote').value.trim()
+  });
+  document.getElementById('inTitle').value = '';
+  document.getElementById('inUrl').value = '';
+  document.getElementById('inNote').value = '';
+  render();
+  alert('✅ Đã lưu! Bài sẽ được nhắc vào ngày 1, 3, 7, 15, 30.');
+}
+
+function handleDelete(id) {
+  if (!confirm('Bạn có chắc muốn xóa bài này?')) return;
+  deleteLesson(id);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
+</html>
